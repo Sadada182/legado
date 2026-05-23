@@ -482,6 +482,9 @@
             android:name=".service.HttpReadAloudService"
             android:foregroundServiceType="mediaPlayback" />
         <service
+            android:name=".service.EdgeReadAloudService"
+            android:foregroundServiceType="mediaPlayback" />
+        <service
             android:name=".service.AudioPlayService"
             android:foregroundServiceType="mediaPlayback" />
         <service
@@ -524,6 +527,12 @@
         <meta-data
             android:name="channel"
             android:value="${APP_CHANNEL_VALUE}" />
+
+        <activity
+            android:name=".ui.video.player.VideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
     </application>
 
     <queries>

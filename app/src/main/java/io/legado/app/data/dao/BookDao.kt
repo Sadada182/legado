@@ -168,4 +168,7 @@ interface BookDao {
 
     @Query("delete from books where type & ${BookType.notShelf} > 0")
     fun deleteNotShelfBook()
+
+    @Query("update books set rating = :rating where bookUrl = :bookUrl")
+    fun upRating(bookUrl: String, rating: Float)
 }

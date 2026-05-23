@@ -97,6 +97,21 @@
     <string name="offline_cache_t">Offline cache</string>
     <string name="offline_cache_s">cache the selected chapter(s) to Storage</string>
     <string name="change_origin">Change Origin</string>
+    <string name="rate_book">Rate Book</string>
+    <string name="play">Play</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="cast">Cast</string>
+    <string name="cast_not_available">Screen casting is not available (requires Google Play Services)</string>
+    <string name="no_video_data">No videos yet. Use search to find content.</string>
+    <string name="no_video_source">No video sources configured. Add video sources first.</string>
+    <string name="search_video_hint">Search videos…</string>
+    <string name="add_video">Add Video</string>
+    <string name="input_video_url">Enter video URL</string>
+    <string name="video_tab">Videos</string>
+    <string name="discover_video_source">Discover Video Sources</string>
+    <string name="import_video_source">Import Video Source</string>
+    <string name="tts_manage">TTS Engine Manager</string>
+    <string name="tts_manage_desc">Import and manage online TTS engines (Baidu/Alibaba/Edge TTS neural voices)</string>
     <string name="about_description">
         \u3000\u3000 This is an open source reading software newly developed by Kotlin, welcome to join us.
     </string>
@@ -195,6 +210,8 @@
     <string name="flow_sys">Follow system</string>
     <string name="add">Add</string>
     <string name="import_book_source">Import book sources</string>
+    <string name="discover_book_source">Discover Book Sources</string>
+    <string name="no_source_found">No book sources found. Check your network and try again.</string>
     <string name="import_local">Import local</string>
     <string name="import_on_line">Import online</string>
     <string name="replace_rule_title">Replacement</string>

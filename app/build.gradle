@@ -207,6 +207,10 @@ dependencies {
     implementation(libs.media3.datasource.okhttp)
     // For exposing and controlling media sessions
     //implementation "androidx.media3:media3-session:$media3_version"
+    // For Chromecast/DLNA casting
+    implementation(libs.media3.cast)
+    // For media UI (PlayerView, etc.)
+    implementation(libs.media3.ui)
 
     //Splitties
     implementation(libs.splitties.appctx)

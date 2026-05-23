@@ -60,7 +60,7 @@ by appCtx.getSharedPreferences("local", Context.MODE_PRIVATE) {
         get() = isLastVersion(1, "ruleHelpVersion")
 
     val needUpHttpTTS: Boolean
-        get() = !isLastVersion(6, "httpTtsVersion")
+        get() = !isLastVersion(7, "httpTtsVersion")
 
     val needUpTxtTocRule: Boolean
         get() = !isLastVersion(3, "txtTocRuleVersion")
@@ -70,6 +70,12 @@ by appCtx.getSharedPreferences("local", Context.MODE_PRIVATE) {
 
     val needUpDictRule: Boolean
         get() = !isLastVersion(2, "needUpDictRule")
+
+    val needUpBookSource: Boolean
+        get() = !isLastVersion(1, "bookSourceVersion")
+
+    val needUpVideoSource: Boolean
+        get() = !isLastVersion(1, "videoSourceVersion")
 
     var versionCode
         get() = getLong(versionCodeKey, 0)

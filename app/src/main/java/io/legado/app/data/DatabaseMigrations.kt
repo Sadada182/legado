@@ -20,7 +20,93 @@ object DatabaseMigrations {
             migration_31_32, migration_32_33, migration_33_34, migration_34_35,
             migration_35_36, migration_36_37, migration_37_38, migration_38_39,
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
+            migration_75_76,
+            migration_76_77,
         )
+    }
+
+    private val migration_75_76 = object : Migration(75, 76) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `books` ADD `rating` REAL NOT NULL DEFAULT 0")
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `book_ratings` (
+                    `id` INTEGER NOT NULL,
+                    `bookUrl` TEXT NOT NULL DEFAULT '',
+                    `rating` REAL NOT NULL DEFAULT 0,
+                    `review` TEXT NOT NULL DEFAULT '',
+                    `time` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`id`)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS `index_book_ratings_bookUrl` ON `book_ratings` (`bookUrl`)"
+            )
+        }
+    }
+
+    private val migration_76_77 = object : Migration(76, 77) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `video_sources` (
+                    `videoSourceUrl` TEXT NOT NULL DEFAULT '',
+                    `videoSourceName` TEXT NOT NULL DEFAULT '',
+                    `videoSourceGroup` TEXT NOT NULL DEFAULT '',
+                    `videoSourceType` INTEGER NOT NULL DEFAULT 0,
+                    `searchUrl` TEXT NOT NULL DEFAULT '',
+                    `exploreUrl` TEXT NOT NULL DEFAULT '',
+                    `ruleInfo` TEXT,
+                    `ruleEpisode` TEXT,
+                    `rulePlay` TEXT,
+                    `header` TEXT,
+                    `loginUrl` TEXT,
+                    `loginUi` TEXT,
+                    `loginCheckJs` TEXT,
+                    `jsLib` TEXT,
+                    `enabled` INTEGER NOT NULL DEFAULT 1,
+                    `lastUpdateTime` INTEGER NOT NULL DEFAULT 0,
+                    `customOrder` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`videoSourceUrl`)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS `index_video_sources_videoSourceUrl` ON `video_sources` (`videoSourceUrl`)"
+            )
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `videos` (
+                    `id` INTEGER NOT NULL,
+                    `name` TEXT NOT NULL DEFAULT '',
+                    `coverUrl` TEXT NOT NULL DEFAULT '',
+                    `intro` TEXT NOT NULL DEFAULT '',
+                    `kind` TEXT NOT NULL DEFAULT '',
+                    `director` TEXT,
+                    `actor` TEXT,
+                    `year` TEXT,
+                    `area` TEXT,
+                    `score` TEXT,
+                    `rating` REAL NOT NULL DEFAULT 0,
+                    `videoSourceUrl` TEXT NOT NULL DEFAULT '',
+                    `infoUrl` TEXT NOT NULL DEFAULT '',
+                    `durEpisodeIndex` INTEGER NOT NULL DEFAULT 0,
+                    `durEpisodeName` TEXT NOT NULL DEFAULT '',
+                    `durEpisodePos` INTEGER NOT NULL DEFAULT 0,
+                    `totalEpisodeCount` INTEGER NOT NULL DEFAULT 0,
+                    `lastWatchTime` INTEGER NOT NULL DEFAULT 0,
+                    `lastUpdateTime` INTEGER NOT NULL DEFAULT 0,
+                    `canUpdate` INTEGER NOT NULL DEFAULT 1,
+                    `order` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`id`)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS `index_videos_name_videoSourceUrl` ON `videos` (`name`, `videoSourceUrl`)"
+            )
+        }
     }
 
     private val migration_10_11 = object : Migration(10, 11) {

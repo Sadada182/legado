@@ -1,0 +1,34 @@
+[
+  {
+    "videoSourceUrl": "builtin://template/default",
+    "videoSourceName": "视频源模板（可编辑修改）",
+    "videoSourceGroup": "内置",
+    "searchUrl": "https://example.com/search?keyword={keyword}",
+    "exploreUrl": "",
+    "ruleInfo": {
+      "init": "##.video-item",
+      "name": "text##h3.title",
+      "coverUrl": "attr##img.cover@src",
+      "intro": "text##.desc",
+      "episodeUrl": "attr##a@href",
+      "director": "text##.director",
+      "actor": "text##.actor",
+      "kind": "text##.category",
+      "year": "text##.year",
+      "area": "text##.area",
+      "score": "text##.score"
+    },
+    "ruleEpisode": {
+      "episodeList": "##.episode-item",
+      "episodeName": "text##a",
+      "episodeUrl": "attr##a@href",
+      "isVip": "text##.vip"
+    },
+    "rulePlay": {
+      "playUrl": "text##video source@src",
+      "header": "{}"
+    },
+    "enabled": true,
+    "customOrder": 0
+  }
+]

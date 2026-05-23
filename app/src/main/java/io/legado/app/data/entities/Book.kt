@@ -117,7 +117,10 @@ data class Book(
     var readConfig: ReadConfig? = null,
     //同步时间
     @ColumnInfo(defaultValue = "0")
-    var syncTime: Long = 0L
+    var syncTime: Long = 0L,
+    // 用户评分 (0-5, 0表示未评分)
+    @ColumnInfo(defaultValue = "0")
+    var rating: Float = 0f
 ) : Parcelable, BaseBook {
 
     override fun equals(other: Any?): Boolean {

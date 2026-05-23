@@ -26,5 +26,29 @@
       }
     ],
     "loginCheckJs": "var response = result;\nif (response.headers().get(\"Content-Type\") != \"audio/mpeg\") {\n    var body = JSON.parse(response.body().string())\n    if (body.status == 40000001) {\n        source.login()\n        java.getHeaderMap().putAll(source.getHeaderMap(true))\n        response = java.getResponse()\n    } else {\n        throw body.message\n    }\n}\nresponse"
+  },
+  {
+    "id": -33,
+    "name": "3.Edge TTS 女声-晓晓(推荐)",
+    "url": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4,{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/ssml+xml\",\"X-Microsoft-OutputFormat\":\"audio-24khz-96kbitrate-mono-mp3\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0\"},\"body\":\"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='zh-CN-XiaoxiaoNeural'><prosody rate='-5%' pitch='+0Hz'>{{speakText}}</prosody></voice></speak>\"}",
+    "contentType": "audio/mpeg"
+  },
+  {
+    "id": -34,
+    "name": "4.Edge TTS 男声-云希",
+    "url": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4,{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/ssml+xml\",\"X-Microsoft-OutputFormat\":\"audio-24khz-96kbitrate-mono-mp3\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0\"},\"body\":\"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='zh-CN-YunxiNeural'><prosody rate='-5%' pitch='+0Hz'>{{speakText}}</prosody></voice></speak>\"}",
+    "contentType": "audio/mpeg"
+  },
+  {
+    "id": -35,
+    "name": "5.Edge TTS 男声-云夏",
+    "url": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4,{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/ssml+xml\",\"X-Microsoft-OutputFormat\":\"audio-24khz-96kbitrate-mono-mp3\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0\"},\"body\":\"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='zh-CN-YunxiaNeural'><prosody rate='-5%' pitch='+0Hz'>{{speakText}}</prosody></voice></speak>\"}",
+    "contentType": "audio/mpeg"
+  },
+  {
+    "id": -36,
+    "name": "6.Edge TTS 广东话-晓佳",
+    "url": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4,{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/ssml+xml\",\"X-Microsoft-OutputFormat\":\"audio-24khz-96kbitrate-mono-mp3\",\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0\"},\"body\":\"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-HK'><voice name='zh-HK-HiuGaaiNeural'><prosody rate='-5%' pitch='+0Hz'>{{speakText}}</prosody></voice></speak>\"}",
+    "contentType": "audio/mpeg"
   }
 ]

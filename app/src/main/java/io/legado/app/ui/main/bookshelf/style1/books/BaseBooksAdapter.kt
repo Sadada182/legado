@@ -31,6 +31,7 @@ abstract class BaseBooksAdapter<VB : ViewBinding>(context: Context) :
                     oldItem.lastCheckCount != newItem.lastCheckCount -> false
                     oldItem.getDisplayCover() != newItem.getDisplayCover() -> false
                     oldItem.getUnreadChapterNum() != newItem.getUnreadChapterNum() -> false
+                    oldItem.rating != newItem.rating -> false
                     else -> true
                 }
             }
@@ -51,6 +52,9 @@ abstract class BaseBooksAdapter<VB : ViewBinding>(context: Context) :
                 }
                 if (oldItem.getDisplayCover() != newItem.getDisplayCover()) {
                     bundle.putString("cover", newItem.getDisplayCover())
+                }
+                if (oldItem.rating != newItem.rating) {
+                    bundle.putString("rating", newItem.rating.toString())
                 }
                 if (oldItem.lastCheckCount != newItem.lastCheckCount
                     || oldItem.durChapterTime != newItem.durChapterTime

@@ -8,7 +8,9 @@ import io.legado.app.data.entities.Book
 import io.legado.app.databinding.ItemBookshelfGridBinding
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.config.AppConfig
+import io.legado.app.utils.dpToPx
 import io.legado.app.utils.invisible
+import io.legado.app.utils.visible
 import splitties.views.onLongClick
 
 class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
@@ -28,6 +30,7 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
             tvName.text = item.name
             ivCover.load(item.getDisplayCover(), item.name, item.author, false, item.origin)
             upRefresh(binding, item)
+            upRating(binding, item)
         } else {
             for (i in payloads.indices) {
                 val bundle = payloads[i] as Bundle
@@ -36,8 +39,23 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
                         "name" -> tvName.text = item.name
                         "cover" -> ivCover.load(item.getDisplayCover(), item.name, item.author, false, item.origin)
                         "refresh" -> upRefresh(binding, item)
+                        "rating" -> upRating(binding, item)
                     }
                 }
+            }
+        }
+    }
+
+    private fun upRating(binding: ItemBookshelfGridBinding, item: Book) {
+        binding.starRating.apply {
+            if (item.rating > 0f) {
+                rating = item.rating
+                starSize = 10f.dpToPx().toFloat()
+                starPadding = 1f.dpToPx().toFloat()
+                isInteractive = false
+                visible()
+            } else {
+                invisible()
             }
         }
     }

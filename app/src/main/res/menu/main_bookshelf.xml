@@ -35,6 +35,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/menu_discover_source"
+        android:icon="@drawable/ic_search"
+        android:title="@string/discover_book_source"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/menu_bookshelf_manage"
         android:icon="@drawable/ic_arrange"
         android:title="@string/bookshelf_management"

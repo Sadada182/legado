@@ -2,11 +2,13 @@ package io.legado.app.help
 
 import io.legado.app.constant.AppConst
 import io.legado.app.data.appDb
+import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.DictRule
 import io.legado.app.data.entities.HttpTTS
 import io.legado.app.data.entities.KeyboardAssist
 import io.legado.app.data.entities.RssSource
 import io.legado.app.data.entities.TxtTocRule
+import io.legado.app.data.entities.VideoSource
 import io.legado.app.help.config.LocalConfig
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.help.config.ThemeConfig
@@ -35,6 +37,12 @@ object DefaultData {
                 }
                 if (LocalConfig.needUpDictRule) {
                     importDefaultDictRules()
+                }
+                if (LocalConfig.needUpBookSource) {
+                    importDefaultBookSources()
+                }
+                if (LocalConfig.needUpVideoSource) {
+                    importDefaultVideoSources()
                 }
             }.onError {
                 it.printOnDebug()
@@ -110,6 +118,26 @@ object DefaultData {
         GSON.fromJsonArray<KeyboardAssist>(json).getOrThrow()
     }
 
+    val bookSources: List<BookSource> by lazy {
+        runCatching {
+            val json = String(
+                appCtx.assets.open("defaultData${File.separator}bookSources.json")
+                    .readBytes()
+            )
+            GSON.fromJsonArray<BookSource>(json).getOrDefault(emptyList())
+        }.getOrDefault(emptyList())
+    }
+
+    val videoSources: List<VideoSource> by lazy {
+        runCatching {
+            val json = String(
+                appCtx.assets.open("defaultData${File.separator}videoSources.json")
+                    .readBytes()
+            )
+            GSON.fromJsonArray<VideoSource>(json).getOrDefault(emptyList())
+        }.getOrDefault(emptyList())
+    }
+
     fun importDefaultHttpTTS() {
         appDb.httpTTSDao.deleteDefault()
         appDb.httpTTSDao.insert(*httpTTS.toTypedArray())
@@ -127,6 +155,18 @@ object DefaultData {
 
     fun importDefaultDictRules() {
         appDb.dictRuleDao.insert(*dictRules.toTypedArray())
+    }
+
+    fun importDefaultBookSources() {
+        if (bookSources.isNotEmpty()) {
+            appDb.bookSourceDao.insert(*bookSources.toTypedArray())
+        }
+    }
+
+    fun importDefaultVideoSources() {
+        if (videoSources.isNotEmpty()) {
+            appDb.videoSourceDao.insert(*videoSources.toTypedArray())
+        }
     }
 
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_video_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="always|collapseActionView" />
+
+    <item
+        android:id="@+id/menu_video_add"
+        android:icon="@drawable/ic_add"
+        android:title="@string/add"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_video_discover"
+        android:icon="@drawable/ic_bottom_explore"
+        android:title="@string/discover_video_source"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_video_import"
+        android:icon="@drawable/ic_add_online"
+        android:title="@string/import_video_source"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_video_refresh"
+        android:icon="@drawable/ic_refresh_black_24dp"
+        android:title="@string/refresh"
+        app:showAsAction="never" />
+
+</menu>

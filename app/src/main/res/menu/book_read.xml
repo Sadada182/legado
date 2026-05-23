@@ -45,6 +45,11 @@
     </group>
 
     <item
+        android:id="@+id/menu_rate_book"
+        android:title="@string/rate_book"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/menu_add_bookmark"
         android:title="@string/bookmark_add"
         app:showAsAction="never" />
